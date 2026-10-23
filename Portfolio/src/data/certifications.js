@@ -47,4 +47,10 @@ export const certifications = [
         issuer: "Meta",
         link: "https://www.coursera.org/account/accomplishments/records/R3YJQ0HY66KE",
     },
+    {
+        id: 9,
+        title: "Practice Python",
+        issuer: "CodeChef",
+        link: "https://www.linkedin.com/posts/saran-raj-b-r-04913932b_python-codechef-problemsolving-activity-7519392884542898176-kFuQ",
+    },
 ];
