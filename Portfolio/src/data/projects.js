@@ -55,9 +55,10 @@ export const projects = [
         id: 7,
         title: "Operation DarkLeaf",
         category: "Cybersecurity",
-        description: "SOC threat analysis and digital forensic investigation of a simulated intrusion at BrightLeaf Organics. Correlated packet captures, authentication logs and a disk image to reconstruct reconnaissance, plaintext credential exposure, SSH password spraying, service-account compromise, root escalation, cron persistence and C2 beaconing. Findings mapped to MITRE ATT&CK with a prioritized risk register, detection rule and incident response playbook.",
+        description: "Graded five-phase SOC challenge: investigated a simulated breach at BrightLeaf Organics using a packet capture, authentication log and disk image. Reconstructed reconnaissance, plaintext credential exposure, SSH password spraying, service-account compromise, root escalation, cron persistence and C2 beaconing. Findings mapped to MITRE ATT&CK with a prioritized risk register, detection rule and incident response playbook.",
         tags: ["SOC", "Wireshark", "Autopsy", "Digital Forensics", "MITRE ATT&CK", "Incident Response"],
         github: "https://github.com/saranrajbr/SOC_analysis_project",
         report: "https://github.com/saranrajbr/SOC_analysis_project/blob/main/reports/Operation_DarkLeaf.pdf",
+        brief: "https://github.com/saranrajbr/SOC_analysis_project/blob/main/challenge/Operation_DarkLeaf_Challenge_Brief.pdf",
     },
 ];

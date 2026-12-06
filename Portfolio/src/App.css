@@ -955,6 +955,17 @@ body {
     box-shadow: 0 4px 12px rgba(251, 191, 36, 0.25);
 }
 
+.project-btn-brief {
+    color: #c084fc;
+    border-color: rgba(192, 132, 252, 0.4);
+    background-color: rgba(192, 132, 252, 0.08);
+}
+
+.project-btn-brief:hover {
+    background-color: rgba(192, 132, 252, 0.18);
+    box-shadow: 0 4px 12px rgba(192, 132, 252, 0.25);
+}
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
