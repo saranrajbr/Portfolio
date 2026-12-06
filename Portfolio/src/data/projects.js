@@ -51,4 +51,13 @@ export const projects = [
         tags: ["Python", "FastAPI", "NetFlow", "Machine Learning", "Network Security"],
         github: "https://github.com/saranrajbr/UniShieldAI",
     },
+    {
+        id: 7,
+        title: "Operation DarkLeaf",
+        category: "Cybersecurity",
+        description: "SOC threat analysis and digital forensic investigation of a simulated intrusion at BrightLeaf Organics. Correlated packet captures, authentication logs and a disk image to reconstruct reconnaissance, plaintext credential exposure, SSH password spraying, service-account compromise, root escalation, cron persistence and C2 beaconing. Findings mapped to MITRE ATT&CK with a prioritized risk register, detection rule and incident response playbook.",
+        tags: ["SOC", "Wireshark", "Autopsy", "Digital Forensics", "MITRE ATT&CK", "Incident Response"],
+        github: "https://github.com/saranrajbr/SOC_analysis_project",
+        report: "https://github.com/saranrajbr/SOC_analysis_project/blob/main/reports/Operation_DarkLeaf.pdf",
+    },
 ];
