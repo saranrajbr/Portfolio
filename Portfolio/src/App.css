@@ -1606,6 +1606,248 @@ body {
     50% { transform: translateX(5px); }
 }
 
+/* ============ EXPERIENCE ============ */
+.experience-section {
+    margin-top: 10px;
+}
+
+.experience-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 28px;
+    margin-top: 24px;
+    padding: 28px;
+    background-color: #0F2E35;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    transition: all 0.4s ease;
+}
+
+.experience-card:hover {
+    border-color: rgba(74, 222, 128, 0.35);
+    box-shadow: 0 10px 24px rgba(74, 222, 128, 0.1);
+}
+
+.experience-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.experience-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.experience-logo {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #4ade80;
+    background-color: rgba(74, 222, 128, 0.1);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.experience-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.experience-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #4ade80;
+}
+
+.experience-heading h3 {
+    margin: 6px 0 4px 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.experience-company {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    color: #94A3B8;
+}
+
+.experience-status {
+    flex-shrink: 0;
+    padding: 5px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: #4ade80;
+    background-color: rgba(74, 222, 128, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.4);
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.experience-summary {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #CBD5E1;
+}
+
+.experience-modules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.experience-module {
+    padding: 14px 16px;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+}
+
+.experience-module-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.experience-module h4 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.experience-module-top span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #4ade80;
+    white-space: nowrap;
+}
+
+.experience-module ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 10px 0 0 0;
+    padding-left: 16px;
+}
+
+.experience-module li {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #94A3B8;
+}
+
+.experience-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.experience-skills span {
+    padding: 5px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #A7F3D0;
+    background-color: rgba(74, 222, 128, 0.06);
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    border-radius: 999px;
+}
+
+.experience-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.experience-cert-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #64748B;
+}
+
+.experience-cert-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4ade80;
+    text-decoration: none;
+    background-color: rgba(74, 222, 128, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.4);
+    border-radius: 10px;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.experience-cert-btn:hover {
+    background-color: rgba(74, 222, 128, 0.18);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(74, 222, 128, 0.25);
+}
+
+.experience-certificate {
+    position: relative;
+    display: block;
+    align-self: start;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    background-color: #0B2227;
+}
+
+.experience-certificate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.4s ease;
+}
+
+.experience-certificate:hover img {
+    transform: scale(1.03);
+}
+
+.experience-certificate-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: #E2E8F0;
+    background: linear-gradient(180deg, rgba(7, 25, 29, 0) 0%, rgba(7, 25, 29, 0.92) 100%);
+}
+
 /* ============ RESPONSIVE - LAPTOP (1024px) ============ */
 @media screen and (max-width: 1200px) {
     .hero-name {
@@ -1614,6 +1856,11 @@ body {
 
     .focus-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .experience-card {
+        grid-template-columns: minmax(0, 1fr) 280px;
+        padding: 24px;
     }
 
     .home-stats {
@@ -1639,6 +1886,14 @@ body {
 
 /* ============ RESPONSIVE - NAVBAR COLLAPSE (960px) ============ */
 @media screen and (max-width: 960px) {
+    .experience-card {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-certificate {
+        max-width: 520px;
+    }
+
     .topnav-inner {
         flex-wrap: wrap;
         gap: 12px;
@@ -1811,6 +2066,10 @@ body {
         gap: 20px;
     }
 
+    .experience-modules {
+        grid-template-columns: 1fr;
+    }
+
     /* Skills */
     .skillpage {
         gap: 40px;
@@ -1966,6 +2225,28 @@ body {
 
     .home-stat {
         padding: 18px 12px;
+    }
+
+    .experience-card {
+        padding: 18px;
+    }
+
+    .experience-top {
+        flex-wrap: wrap;
+    }
+
+    .experience-status {
+        order: -1;
+    }
+
+    .experience-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .experience-cert-btn {
+        width: 100%;
+        justify-content: center;
     }
 
     .interests-tags {

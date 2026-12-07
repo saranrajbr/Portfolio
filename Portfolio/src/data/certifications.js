@@ -53,4 +53,10 @@ export const certifications = [
         issuer: "CodeChef",
         link: "https://www.linkedin.com/posts/saran-raj-b-r-04913932b_python-codechef-problemsolving-activity-7519392884542898176-kFuQ",
     },
+    {
+        id: 10,
+        title: "Cybersecurity & Ethical Hacking Internship",
+        issuer: "Tekloomy (AICTE)",
+        link: "/certificate/TL-AICTE-CC-2026-0457-9F40B0FC0C.pdf",
+    },
 ];

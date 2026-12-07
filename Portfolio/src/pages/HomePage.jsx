@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import resume from '../assets/resume_saran_raj_b_r.png';
 import { interests, education } from '../data/skills';
 import { projects } from '../data/projects';
+import { experience } from '../data/experience';
 
 const focusAreas = [
     {
@@ -28,11 +29,11 @@ const focusAreas = [
 
 const stats = [
     {
-        value: '5',
+        value: '7',
         label: 'Projects Built',
     },
     {
-        value: '8',
+        value: '10',
         label: 'Certifications',
     },
     {
@@ -137,6 +138,80 @@ const HomePage = () => {
                         <span className="about-highlight">Web Security</span>
                         <span className="about-highlight">Penetration Testing</span>
                     </div>
+                </div>
+            </div>
+
+            <div className="experience-section section-block">
+                <div className="section-header">
+                    <span className="section-label">EXPERIENCE</span>
+                    <h2 className="section-title">Professional Experience</h2>
+                </div>
+                <div className="experience-card">
+                    <div className="experience-body">
+                        <div className="experience-top">
+                            <div className="experience-logo">T</div>
+                            <div className="experience-heading">
+                                <span className="experience-period">{experience.period} · {experience.type}</span>
+                                <h3>{experience.role}</h3>
+                                <p className="experience-company">{experience.company} · {experience.program}</p>
+                            </div>
+                            <span className="experience-status">{experience.status}</span>
+                        </div>
+                        <p className="experience-summary">{experience.summary}</p>
+                        <div className="experience-modules">
+                            {experience.modules.map((module) => (
+                                <div key={module.title} className="experience-module">
+                                    <div className="experience-module-top">
+                                        <h4>{module.title}</h4>
+                                        <span>{module.days}</span>
+                                    </div>
+                                    <ul>
+                                        {module.points.map((point) => (
+                                            <li key={point}>{point}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="experience-skills">
+                            {experience.skills.map((skill) => (
+                                <span key={skill}>{skill}</span>
+                            ))}
+                        </div>
+                        <div className="experience-footer">
+                            <span className="experience-cert-id">
+                                Certificate ID: {experience.certificate.id} · Issued {experience.certificate.issued}
+                            </span>
+                            <a
+                                href={experience.certificate.pdf}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="experience-cert-btn"
+                            >
+                                View Certificate
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                    <polyline points="15 3 21 3 21 9"/>
+                                    <line x1="10" y1="14" x2="21" y2="3"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <a
+                        href={experience.certificate.pdf}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="experience-certificate"
+                    >
+                        <img src={experience.certificate.image} alt="Tekloomy Cybersecurity and Ethical Hacking internship completion certificate" />
+                        <span className="experience-certificate-caption">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                            View certificate
+                        </span>
+                    </a>
                 </div>
             </div>
 
