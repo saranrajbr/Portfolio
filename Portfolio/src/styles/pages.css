@@ -1,0 +1,38 @@
+/* Shared dedicated-page system (Phase 4A). Reuses homepage tokens/feel. */
+.cv-page-v2{position:relative;min-height:calc(100vh - 78px);background:#090b10;color:#edf5ef;overflow:clip}
+.cv-page-ambient{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.cv-page-v2__content{position:relative;z-index:2}
+.cv-page-hero-v2{min-height:calc(100vh - 78px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:end;padding:72px 6% 56px;border-bottom:1px solid #b4e9ca20}
+.cv-page-hero-v2__copy{max-width:680px;padding-bottom:18px}
+.cv-page-kicker{font:11px/1.6 monospace;letter-spacing:2px;color:#96b6a3;text-transform:uppercase}
+.cv-page-title-v2{margin:18px 0 22px;font-family:Arial,sans-serif;font-size:clamp(52px,6.8vw,112px);line-height:.88;letter-spacing:-.07em;font-weight:700;color:#edf5ef}
+.cv-page-title-v2 .serif{display:block;font-family:Georgia,serif;font-style:italic;font-weight:400;color:#b4e9ca;letter-spacing:-.04em;font-size:.82em;line-height:.98;margin-top:.08em}
+.cv-page-title-v2 .metal{background:linear-gradient(110deg,#e3f6e9,#77ae90,#c9efdb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cv-page-lead{max-width:620px;font-size:clamp(16px,1.25vw,20px);line-height:1.75;color:#c4d5c9;margin:0}
+.cv-page-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px}
+.cv-page-meta span{font:10px/1.7 monospace;letter-spacing:1.6px;color:#96b6a3;text-transform:uppercase}
+.cv-page-hero-v2__visual{min-height:min(72vh,720px);display:flex;align-items:stretch}
+.cv-page-visual{position:relative;width:100%;min-height:420px;border:1px solid #b4e9ca20;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#1d4a38aa,#0c1615 72%);box-shadow:inset 0 0 0 1px #b4e9ca10}
+.cv-page-visual__canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-page-section{padding:72px 6%;border-bottom:1px solid #b4e9ca14}
+.cv-page-section__head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px}
+.cv-page-section__head h2{margin:14px 0 0;font-size:clamp(40px,4.6vw,74px);line-height:.94;letter-spacing:-.06em;font-weight:700;font-family:Arial,sans-serif}
+.cv-page-section__head p{max-width:560px;margin:0;color:#b9cdc1;font-size:16px;line-height:1.75}
+.cv-page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cv-page-card{padding:28px;border:1px solid #b4e9ca2c;border-radius:18px;background:linear-gradient(145deg,#b4e9ca12,#12271f44);backdrop-filter:blur(9px)}
+.cv-page-card .tag{display:inline-block;border:1px solid #b4e9ca33;border-radius:30px;padding:7px 11px;font:11px monospace;color:#b4e9ca}
+.cv-page-card h3{margin:14px 0 10px;font-size:clamp(28px,2.4vw,40px);line-height:1;letter-spacing:-.04em;color:#edf5ef}
+.cv-page-card p,.cv-page-card li{font-size:16px;line-height:1.75;color:#c4d5c9}
+.cv-page-card ul{margin:14px 0 0;padding-left:18px}
+.cv-page-list{display:grid;gap:16px}
+.cv-page-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.cv-page-fact{padding:22px 20px;border-top:1px solid #b4e9ca33}
+.cv-page-fact strong{display:block;font-size:clamp(30px,3vw,48px);line-height:1;color:#edf5ef;letter-spacing:-.04em}
+.cv-page-fact span{display:block;margin-top:10px;font:10px/1.7 monospace;letter-spacing:1.6px;color:#96b6a3;text-transform:uppercase}
+.cv-page-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.cv-page-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.cv-page-link{display:inline-flex;align-items:center;gap:8px;color:#b4e9ca;text-decoration:none;border-bottom:1px solid #b4e9ca55;padding-bottom:4px;font-size:14px}
+.cv-page-nav{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px 6% 40px}
+.cv-page-nav a{color:#b4e9ca;text-decoration:none;font-size:14px;border-bottom:1px solid #b4e9ca44;padding-bottom:4px}
+@media (max-width:980px){.cv-page-hero-v2{grid-template-columns:1fr;min-height:auto;align-items:start;padding-top:48px}.cv-page-hero-v2__visual{min-height:56vw}.cv-page-grid,.cv-page-split,.cv-page-facts{grid-template-columns:1fr}.cv-page-section__head{flex-direction:column;align-items:flex-start}}
+@media (max-width:640px){.cv-page-hero-v2{padding:38px 6% 40px}.cv-page-section{padding:52px 6%}.cv-page-card{padding:22px}.cv-page-visual{min-height:340px}.cv-page-facts{grid-template-columns:1fr 1fr}}

@@ -1,0 +1,296 @@
+.cv-dedicated--about .cv-dedicated-scene,
+.cv-dedicated--about .hero-visual .cv-dedicated-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cv-dedicated--about .about-title-line {
+  display: block;
+}
+
+.cv-dedicated--about .hero .copy p {
+  max-width: 470px;
+}
+
+.cv-dedicated--about a:focus-visible,
+.cv-dedicated--about button:focus-visible {
+  outline: 2px solid #b4e9ca;
+  outline-offset: 4px;
+}
+
+.cv-dedicated--about .about-editorial {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: stretch;
+  margin-top: 28px;
+}
+
+.cv-dedicated--about .about-story {
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cv-dedicated--about .about-story p {
+  max-width: none;
+  margin: 0;
+}
+
+.cv-dedicated--about .about-story .tag:nth-of-type(2) {
+  margin-top: 14px;
+}
+
+.cv-dedicated--about .about-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+}
+
+.cv-dedicated--about .about-identity-slot,
+.cv-dedicated--about .about-learning-slot,
+.cv-dedicated--about .about-network-slot {
+  min-height: 420px;
+}
+
+.cv-dedicated--about .scene-caption {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 18px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.cv-dedicated--about .scene-caption span:last-child {
+  font: 10px/1.6 monospace;
+  letter-spacing: 1.3px;
+  color: #9dbdaa;
+}
+
+.cv-dedicated--about .about-foundation {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 22px;
+  align-items: stretch;
+  margin-top: 28px;
+}
+
+.cv-dedicated--about .about-timeline {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.cv-dedicated--about .about-education-row {
+  padding: 26px 28px;
+  border-left: 2px solid #b4e9ca;
+  background: linear-gradient(90deg, #b4e9ca12, #0f1d18aa);
+}
+
+.cv-dedicated--about .about-education-row h3 {
+  margin: 10px 0 8px;
+}
+
+.cv-dedicated--about .about-education-row p {
+  margin: 0;
+}
+
+.cv-dedicated--about .about-skill-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.cv-dedicated--about .about-journey {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 20px;
+  align-items: stretch;
+  margin-top: 28px;
+}
+
+.cv-dedicated--about .about-journey-feature {
+  min-height: 380px;
+}
+
+.cv-dedicated--about .about-journey-feature .feature-scene {
+  z-index: 0;
+}
+
+.cv-dedicated--about .about-journey-feature .info {
+  max-width: 62%;
+}
+
+.cv-dedicated--about .about-journey-feature .info p {
+  margin: 8px 0;
+}
+
+.cv-dedicated--about .about-modules {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.cv-dedicated--about .about-module-row {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 18px;
+  padding: 17px 20px;
+  border-bottom: 1px solid #b4e9ca29;
+  background: linear-gradient(90deg, #12271f88, transparent);
+}
+
+.cv-dedicated--about .about-module-row h3 {
+  font-size: clamp(21px, 1.8cqw, 26px);
+  margin: 6px 0 0;
+}
+
+.cv-dedicated--about .about-module-row p {
+  margin: 0;
+}
+
+.cv-dedicated--about .about-explore-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 22px;
+  align-items: stretch;
+  margin-top: 28px;
+}
+
+.cv-dedicated--about .about-inquiry {
+  padding: 32px;
+}
+
+.cv-dedicated--about .about-focus-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.cv-dedicated--about .about-focus-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 18px;
+  align-items: start;
+  padding-top: 14px;
+  border-top: 1px solid #b4e9ca29;
+}
+
+.cv-dedicated--about .about-focus-row h3 {
+  margin: 0;
+}
+
+.cv-dedicated--about .about-focus-row p {
+  margin: 0;
+}
+
+.cv-dedicated--about .related-nav {
+  padding: 28px 0 0;
+}
+
+.cv-app:has(.cv-dedicated--about) .cv-footer {
+  background: #090b10;
+  border-top: 1px solid #b4e9ca22;
+  padding: 25px 6%;
+}
+
+.cv-app:has(.cv-dedicated--about) .cv-footer__inner {
+  max-width: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cv-app:has(.cv-dedicated--about) .cv-footer__brand .cv-brand__mark,
+.cv-app:has(.cv-dedicated--about) .cv-footer__meta,
+.cv-app:has(.cv-dedicated--about) .cv-footer__link {
+  font: 9px monospace;
+  color: #819d8c;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cv-app:has(.cv-dedicated--about) .cv-footer__tag {
+  display: none;
+}
+
+.cv-app:has(.cv-dedicated--about) .cv-footer__nav,
+.cv-app:has(.cv-dedicated--about) .cv-footer__utils {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cv-app:has(.cv-dedicated--about) .cv-footer__link {
+  text-decoration: none;
+}
+
+.cv-app:has(.cv-dedicated--about) .cv-footer__link:hover {
+  color: #b4e9ca;
+}
+
+@container (max-width: 900px) {
+  .cv-dedicated--about .about-editorial,
+  .cv-dedicated--about .about-foundation,
+  .cv-dedicated--about .about-journey,
+  .cv-dedicated--about .about-explore-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-dedicated--about .about-identity-slot,
+  .cv-dedicated--about .about-learning-slot,
+  .cv-dedicated--about .about-network-slot {
+    min-height: 320px;
+  }
+
+  .cv-dedicated--about .about-journey-feature .info {
+    max-width: 100%;
+  }
+
+  .cv-dedicated--about .about-module-row,
+  .cv-dedicated--about .about-focus-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+@container (max-width: 440px) {
+  .cv-dedicated--about .about-story,
+  .cv-dedicated--about .about-inquiry {
+    padding: 20px;
+  }
+
+  .cv-dedicated--about .about-identity-slot,
+  .cv-dedicated--about .about-learning-slot,
+  .cv-dedicated--about .about-network-slot {
+    min-height: 270px;
+  }
+
+  .cv-dedicated--about .about-journey-feature {
+    min-height: 320px;
+  }
+
+  .cv-dedicated--about .scene-caption {
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
