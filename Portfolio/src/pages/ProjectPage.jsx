@@ -1,132 +1,250 @@
-import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  DedicatedPage,
+  DedicatedHero,
+  DedicatedSection,
+  DedicatedSceneCanvas,
+  DedicatedRelatedNav,
+} from '../components/dedicated';
+import {
+  PROJECT_VISUALS,
+  drawDarkLeafForensics,
+  drawForensicEngine,
+  drawRelayAmbient,
+} from '../components/projects/projectsCanvas';
 import { projects } from '../data/projects';
+import { CV72_AMBIENT_TOKENS } from '../config/animationStyle';
+import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference';
+import '../styles/projects.css';
 
-const categories = ['All', 'Cybersecurity', 'AI/ML'];
+const slugify = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const pad = (value) => String(value).padStart(2, '0');
 
-const ProjectPage = () => {
-    const [activeFilter, setActiveFilter] = useState('All');
+const visualCaptions = {
+  1: 'TCP PORT MAP / SIMULATED SCAN',
+  2: 'TRANSACTION ANOMALY GRAPH',
+  3: 'DOCUMENT RETRIEVAL FLOW',
+  4: 'CIPHER ROUND STRUCTURE',
+  5: 'AES IMAGE BLOCK TRANSFORM',
+  6: 'UNIDIRECTIONAL TRAFFIC MONITOR',
+};
 
-    const filteredProjects = activeFilter === 'All'
-        ? projects
-        : projects.filter(p => p.category === activeFilter);
+const renderAmbient = (args) => drawRelayAmbient({ ...args, intensity: CV72_AMBIENT_TOKENS.intensity });
+const renderForensic = (args) => drawForensicEngine(args);
+const renderDarkLeaf = (args) => drawDarkLeafForensics(args);
 
-    return (
-        <div className="projectpage">
-            <div className="projectpage-title">
-                <span className="section-label">PORTFOLIO</span>
-                <h1>Projects</h1>
-                <h3>A showcase of cybersecurity, AI/ML, and development projects</h3>
+export default function ProjectPage() {
+  const reducedMotion = useReducedMotionPreference();
+  const darkLeaf = projects.find((project) => project.title === 'Operation DarkLeaf');
+  const remaining = projects.filter((project) => project.id !== darkLeaf?.id);
+  const wideProjectIds = new Set([1, 4, 6]);
+
+  const scrollTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  const ambient = (
+    <DedicatedSceneCanvas
+      id="projects-relay-ambient"
+      className="ambient"
+      draw={renderAmbient}
+      reducedMotion={reducedMotion}
+      drag={false}
+      sensitivity={0.72}
+      smoothing={7}
+      returnRate={1.2}
+      sxScale={0}
+      syScale={0}
+      observe={false}
+    />
+  );
+
+  const forensic = (
+    <DedicatedSceneCanvas
+      id="projects-hero-forensics"
+      draw={renderForensic}
+      reducedMotion={reducedMotion}
+      drag
+      sensitivity={1.2}
+      smoothing={8}
+      returnRate={2.4}
+      sxScale={1.15}
+      syScale={1.15}
+    />
+  );
+
+  const heroActions = (
+    <>
+      <button className="primary" type="button" onClick={() => scrollTo('projects-featured')}>
+        Explore the archive <b>↗</b>
+      </button>
+      {darkLeaf ? (
+        <Link className="ghost" to={`/projects/${slugify(darkLeaf.title)}`}>
+          Open featured case file ↗
+        </Link>
+      ) : null}
+    </>
+  );
+
+  return (
+    <DedicatedPage className="cv-dedicated--projects" ambient={ambient}>
+      <DedicatedHero
+        eyebrow="02 / DIGITAL ARCHIVE"
+        title={(
+          <>
+            <span className="projects-title-line">THE</span>{' '}
+            <span className="projects-title-line">ARCHIVE.</span>
+          </>
+        )}
+        serif="Evidence in motion."
+        lead="Existing cybersecurity investigations, security applications and practical projects."
+        meta={`CYBERSECURITY / AI/ML · ${projects.length} PROJECT RECORDS`}
+        actions={heroActions}
+        visual={forensic}
+        status={<><i /> DIGITAL ARCHIVE<br />{projects.length} PROJECT RECORDS</>}
+        onScroll={() => scrollTo('projects-featured')}
+        scrollLabel="ENTER THE ARCHIVE"
+      />
+
+      {darkLeaf ? (
+        <DedicatedSection
+          id="projects-featured"
+          eyebrow="FEATURED PROJECT"
+          title={darkLeaf.title}
+          more={(
+            <span className="projects-sim-note">
+              <i aria-hidden="true" /> SIMULATED INVESTIGATION — NOT A COMMERCIAL INCIDENT
+            </span>
+          )}
+        >
+          <article className="projects-feature glass" data-project-id={darkLeaf.id}>
+            <div className="projects-feature__copy">
+              <div className="projects-feature__meta">
+                <span className="tag">{darkLeaf.category}</span>
+                <span className="micro">CASE FILE / {pad(darkLeaf.id)}</span>
+              </div>
+              <p className="projects-feature__desc">{darkLeaf.description}</p>
+              <p className="projects-sim-copy">Simulated investigation — not a commercial incident.</p>
+              <div className="projects-feature__tools">
+                <span className="micro">TOOLS &amp; FRAMEWORKS</span>
+                <div className="project-tags">
+                  {darkLeaf.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
+                </div>
+              </div>
+              <div className="projects-feature__actions">
+                <Link className="primary" to={`/projects/${slugify(darkLeaf.title)}`}>
+                  Open case file <b>↗</b>
+                </Link>
+                <div className="projects-links">
+                  {darkLeaf.github && (
+                    <a href={darkLeaf.github} target="_blank" rel="noopener noreferrer">Code ↗</a>
+                  )}
+                  {darkLeaf.report && (
+                    <a href={darkLeaf.report} target="_blank" rel="noopener noreferrer">Report ↗</a>
+                  )}
+                  {darkLeaf.brief && (
+                    <a href={darkLeaf.brief} target="_blank" rel="noopener noreferrer">Challenge brief ↗</a>
+                  )}
+                </div>
+              </div>
             </div>
-
-            <div className="project-filters">
-                {categories.map((cat) => (
-                    <button
-                        key={cat}
-                        className={`filter-btn ${activeFilter === cat ? 'filter-btn-active' : ''}`}
-                        onClick={() => setActiveFilter(cat)}
-                    >
-                        {cat}
-                    </button>
-                ))}
+            <div className="projects-feature__visual">
+              <DedicatedSceneCanvas
+                id="projects-darkleaf-forensics"
+                draw={renderDarkLeaf}
+                reducedMotion={reducedMotion}
+                drag
+                sensitivity={1.2}
+                smoothing={8}
+                returnRate={2.4}
+                sxScale={1.05}
+                syScale={1.05}
+              />
+              <div className="projects-visual-caption">
+                <span className="micro">FORENSIC EVIDENCE ENGINE</span>
+                <span>SIMULATED CASE ARTIFACTS</span>
+              </div>
             </div>
+          </article>
+        </DedicatedSection>
+      ) : null}
 
-            <div className="project-grid">
-                {filteredProjects.map((project) => (
-                    <div key={project.id} className="project-card">
-                        <div className="project-card-header">
-                            <div className="project-category-badge">{project.category}</div>
-                            <div className="project-icon">
-                                {project.category === 'Cybersecurity' ? (
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                                    </svg>
-                                ) : project.category === 'AI/ML' ? (
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1.27a7 7 0 0 1-6 4 7 7 0 0 1-6-4H3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
-                                        <circle cx="12" cy="14" r="3"/>
-                                    </svg>
-                                ) : (
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                        <polyline points="16 18 22 12 16 6"></polyline>
-                                        <polyline points="8 6 2 12 8 18"></polyline>
-                                    </svg>
-                                )}
-                            </div>
-                        </div>
-                        <div className="project-card-body">
-                            <h3>{project.title}</h3>
-                            <p>{project.description}</p>
-                            <div className="project-tags">
-                                {project.tags.map((tag, idx) => (
-                                    <span key={idx} className="project-tag">{tag}</span>
-                                ))}
-                            </div>
-                        </div>
-                        <div className="project-card-footer">
-                            {project.github && (
-                                <a
-                                    href={project.github}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="project-btn project-btn-github"
-                                >
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                                    </svg>
-                                    Code
-                                </a>
-                            )}
-                            {project.demo && (
-                                <a
-                                    href={project.demo}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="project-btn project-btn-live"
-                                >
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                        <polyline points="15 3 21 3 21 9"/>
-                                        <line x1="10" y1="14" x2="21" y2="3"/>
-                                    </svg>
-                                    Live
-                                </a>
-                            )}
-                            {project.brief && (
-                                <a
-                                    href={project.brief}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="project-btn project-btn-brief"
-                                >
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
-                                        <line x1="4" y1="22" x2="4" y2="15"/>
-                                    </svg>
-                                    Challenge
-                                </a>
-                            )}
-                            {project.report && (
-                                <a
-                                    href={project.report}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="project-btn project-btn-report"
-                                >
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                        <polyline points="14 2 14 8 20 8"/>
-                                        <line x1="16" y1="13" x2="8" y2="13"/>
-                                        <line x1="16" y1="17" x2="8" y2="17"/>
-                                    </svg>
-                                    Report
-                                </a>
-                            )}
-                        </div>
+      <DedicatedSection
+        id="projects-archive"
+        eyebrow="REMAINING CASE FILES"
+        title="The rest of the archive."
+        lead={`${remaining.length} more project records across cybersecurity tooling, applied AI/ML and network monitoring.`}
+        more={<span className="micro">{remaining.length} OF {projects.length} RECORDS</span>}
+      >
+        <div className="projects-grid">
+          {remaining.map((project) => {
+            const slug = slugify(project.title);
+            const wide = wideProjectIds.has(project.id);
+            const flip = project.id === 4;
+            const alias = project.title === 'Encrypting App' ? 'CipherForge' : null;
+            const draw = PROJECT_VISUALS[project.id] || renderForensic;
+            return (
+              <article
+                className={`project-card glass ${wide ? 'project-card--wide' : ''} ${flip ? 'project-card--flip' : ''}`.trim()}
+                data-project-id={project.id}
+                data-project-slug={slug}
+                key={project.id}
+              >
+                <div className="project-card__visual">
+                  <DedicatedSceneCanvas
+                    id={`project-card-${slug}`}
+                    draw={draw}
+                    reducedMotion={reducedMotion}
+                    drag
+                    sensitivity={1.1}
+                    smoothing={8}
+                    returnRate={2.4}
+                    sxScale={1.05}
+                    syScale={1.05}
+                  />
+                  <div className="projects-visual-caption">
+                    <span className="micro">{visualCaptions[project.id]}</span>
+                  </div>
+                </div>
+                <div className="project-card__body">
+                  <div className="project-card__meta">
+                    <span className="tag">{project.category}</span>
+                    <span className="micro">PROJECT / {pad(project.id)}</span>
+                  </div>
+                  <h3>{project.title}</h3>
+                  {alias ? <span className="projects-alias micro">{alias}</span> : null}
+                  <p>{project.description}</p>
+                  <div className="project-tags">
+                    {project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
+                  </div>
+                  <div className="project-card__actions">
+                    <Link className="projects-case-link" to={`/projects/${slug}`}>
+                      Open case file <span aria-hidden="true">↗</span>
+                    </Link>
+                    <div className="projects-links">
+                      {project.github && (
+                        <a href={project.github} target="_blank" rel="noopener noreferrer">Code ↗</a>
+                      )}
+                      {project.demo && (
+                        <a href={project.demo} target="_blank" rel="noopener noreferrer">Demo ↗</a>
+                      )}
                     </div>
-                ))}
-            </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
-    )
-}
 
-export default ProjectPage;
+        <DedicatedRelatedNav
+          label="Continue from Projects"
+          items={[
+            { to: '/about', label: 'About ↗' },
+            { to: '/skills', label: 'Skills ↗' },
+            { to: '/contact', label: 'Contact ↗' },
+          ]}
+        />
+      </DedicatedSection>
+    </DedicatedPage>
+  );
+}

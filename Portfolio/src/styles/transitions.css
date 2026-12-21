@@ -1,0 +1,271 @@
+.cv-transition-gateway {
+  min-height: 100%;
+}
+
+.cv-transition-gateway[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+.cv-route-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--cv-bg-primary);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.cv-route-overlay[data-phase="cover"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  animation: cv-overlay-cover 260ms var(--cv-ease-out) both;
+}
+
+.cv-route-overlay[data-phase="covered"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  clip-path: inset(0);
+}
+
+.cv-route-overlay[data-phase="arrival"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  animation: cv-overlay-enter 450ms var(--cv-ease-standard) both;
+}
+
+.cv-route-overlay__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cv-route-overlay__scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0, transparent 3px, rgba(180, 233, 202, 0.045) 4px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.cv-route-overlay__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(1120px, 88vw);
+  gap: 18px;
+  text-align: center;
+}
+
+.cv-route-overlay__eyebrow,
+.cv-route-overlay__status {
+  font: 10px var(--cv-font-mono);
+  letter-spacing: 0.22em;
+  color: var(--cv-meta);
+}
+
+.cv-route-overlay__title {
+  max-width: 100%;
+  font: 700 clamp(32px, 7vw, 92px) / 0.94 var(--cv-font-sans);
+  letter-spacing: -0.07em;
+  color: var(--cv-text);
+  text-shadow: 0 0 42px rgba(180, 233, 202, 0.28);
+  animation: cv-overlay-title 1900ms var(--cv-ease-out) both;
+}
+
+.cv-route-overlay__progress {
+  position: relative;
+  width: min(360px, 62vw);
+  height: 2px;
+  overflow: hidden;
+  background: rgba(180, 233, 202, 0.16);
+}
+
+.cv-route-overlay__progress i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--cv-accent);
+  box-shadow: 0 0 16px rgba(180, 233, 202, 0.72);
+  animation: cv-overlay-progress 1900ms linear both;
+}
+
+.cv-route-overlay__meta {
+  position: absolute;
+  z-index: 2;
+  right: 7%;
+  bottom: 12%;
+  left: 7%;
+  display: flex;
+  justify-content: space-between;
+  font: 9px var(--cv-font-mono);
+  letter-spacing: 0.16em;
+  color: var(--cv-text-muted);
+}
+
+.cv-route-overlay[data-effect="decrypt"] .cv-route-overlay__title {
+  font-family: var(--cv-font-mono);
+  letter-spacing: 0.02em;
+  animation: cv-overlay-decrypt 1900ms steps(18, end) both;
+}
+
+.cv-route-overlay[data-effect="digital-fracture"] .cv-route-overlay__title {
+  animation: cv-overlay-fracture 1900ms var(--cv-ease-standard) both;
+}
+
+.cv-transition-live {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes cv-overlay-cover {
+  from {
+    opacity: 0.25;
+    clip-path: inset(50% 0 50% 0);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes cv-overlay-enter {
+  from {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+
+  to {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes cv-overlay-progress {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes cv-overlay-title {
+  0%,
+  8% {
+    opacity: 0;
+    transform: scale(0.72) translateY(20px);
+    filter: blur(14px);
+  }
+
+  28%,
+  72% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+    filter: blur(10px);
+  }
+}
+
+@keyframes cv-overlay-decrypt {
+  0%,
+  12% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+
+  46%,
+  72% {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes cv-overlay-fracture {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translate3d(-24px, 18px, 0) skewX(8deg);
+    filter: blur(10px);
+  }
+
+  36%,
+  44% {
+    opacity: 1;
+    transform: translate3d(9px, -6px, 0) skewX(-4deg);
+    filter: blur(0);
+  }
+
+  52%,
+  72% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) skewX(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(20px, -10px, 0) scale(1.12);
+    filter: blur(12px);
+  }
+}
+
+@media (max-width: 640px) {
+  .cv-route-overlay__content {
+    width: 86vw;
+    gap: 14px;
+  }
+
+  .cv-route-overlay__title {
+    font-size: clamp(28px, 10vw, 52px);
+    letter-spacing: -0.05em;
+  }
+
+  .cv-route-overlay__eyebrow,
+  .cv-route-overlay__status {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+  }
+
+  .cv-route-overlay__meta {
+    right: 6%;
+    bottom: 9%;
+    left: 6%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-route-overlay,
+  .cv-route-overlay * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
